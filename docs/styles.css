@@ -37,7 +37,10 @@ button { font-family: inherit; cursor: pointer; }
 .team-video-wrapper :focus-visible, .video-frame :focus-visible { outline-color: var(--mint); }
 .cta .contact-card :focus-visible { outline-color: var(--green); }
 
-.page { max-width: 1440px; margin: 0 auto; overflow: hidden; }
+/* overflow-x: clip en lugar de hidden: recorta igual el contenido que sobresale
+   por los lados, pero no crea un contenedor de scroll y así position: sticky
+   en la cabecera sigue funcionando. */
+.page { max-width: 1440px; margin: 0 auto; overflow-x: clip; }
 .container { margin-inline: auto; padding-inline: var(--gutter); }
 .section { margin-top: 120px; }
 
@@ -61,23 +64,33 @@ button { font-family: inherit; cursor: pointer; }
 .btn-md.on-light { border-color: var(--dark); }
 .btn-cta { padding: 17px 32px; font-size: 18px; }
 .btn-cta.outline { background: transparent; color: #fff; border-color: #fff; padding: 17px 33px; }
+.btn-sm { padding: 9px 18px; font-size: 13px; }
 
 .pill-label { font-size: 12px; font-weight: 700; padding: 4px 16px; border-radius: 999px; }
 .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .02em; }
 
 /* ---------- Nav ---------- */
+/* Sticky: la cabecera acompaña al usuario mientras hace scroll. */
 .nav {
+  position: sticky; top: 0; z-index: 60;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   padding-top: 30px; padding-inline: 87px 60px;
+  background: var(--page);
+  transition: padding .2s ease, box-shadow .2s ease;
 }
+/* Estado "pegado": se reduce un poco para no tapar tanto el contenido. */
+.nav.is-stuck { padding-top: 10px; padding-bottom: 6px; box-shadow: 0 10px 24px rgba(0, 55, 62, .10); }
+.nav.is-stuck .nav-logo img { width: 64px; height: 79px; }
 .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; }
 .nav-links a { padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
 .nav-links a:hover { color: var(--green); }
 .nav-right { justify-content: flex-end; gap: 22px; }
-.nav-logo img { width: 105px; height: 131px; object-fit: fill; }
+.nav-logo img { width: 105px; height: 131px; object-fit: fill; transition: width .2s ease, height .2s ease; }
 .nav-actions { display: flex; align-items: center; gap: 16px; margin-left: 10px; flex-shrink: 0; }
 .nav-actions .login { font-size: 16px; font-weight: 700; padding: 12px 8px; white-space: nowrap; }
 .nav-actions .btn { padding: 9px 16px; font-size: 14px; white-space: nowrap; }
+/* Los destinos por ancla no quedan debajo de la cabecera fija. */
+main section[id] { scroll-margin-top: 132px; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -407,6 +420,19 @@ footer { position: relative; margin-top: 122px; background: var(--dark); color: 
 .footer-two { display: grid; grid-template-columns: 250px 250px; gap: 33px; }
 .footer-made { grid-column: 3; text-align: right; font-size: 12px; margin-top: 60px; margin-right: 200px; }
 .footer-art { position: absolute; right: 0; bottom: 5px; width: 213px; height: 244px; z-index: 0; }
+/* Botón pequeño de contacto en el footer (la sección de contacto vive en contacto.html). */
+.footer-cta { margin-top: 4px; }
+.footer-col .btn { font-size: 13px; text-decoration: none; }
+
+/* ---------- Sub-páginas (contacto) ---------- */
+.sub-nav { align-items: center; }
+.sub-nav .nav-logo img { width: 72px; height: 89px; }
+.sub-nav-back { font-weight: 700; padding: 12px 8px; }
+.sub-nav-back:hover { color: var(--green); }
+.sub-nav-actions { justify-content: flex-end; margin-left: 0; }
+.contact-page { padding-bottom: 20px; }
+footer.footer-sub { margin-top: 90px; padding: 36px 0; text-align: center; }
+footer.footer-sub .copyright { margin-top: 0; }
 
 /* ---------- Accessibility & i18n additions ---------- */
 .skip-link { position: absolute; left: 16px; top: -64px; z-index: 100; background: var(--dark); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 700; transition: top .15s ease; }

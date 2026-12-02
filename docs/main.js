@@ -45,4 +45,13 @@
       }
     });
   }
+
+  // Sticky navigation: the header follows the user while scrolling and shrinks
+  // slightly once it is pinned so it does not cover the content.
+  const nav = document.querySelector('.nav');
+  if (nav) {
+    const syncNav = () => nav.classList.toggle('is-stuck', window.scrollY > 24);
+    window.addEventListener('scroll', syncNav, { passive: true });
+    syncNav();
+  }
 })();

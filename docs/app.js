@@ -1,3 +1,7 @@
-document.querySelector('.contact-form').addEventListener('submit', (event) => {
-  event.preventDefault();
-});
+const contactForm = document.querySelector('.contact-form');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+  });
+}
